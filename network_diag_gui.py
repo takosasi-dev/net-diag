@@ -669,6 +669,13 @@ class App:
 
 def main():
     root = tk.Tk()
+    try:  # 窓のアイコン(exe では同梱の assets/icon.png)。読めなくても起動は止めない
+        import os, sys
+        base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+        root._icon = tk.PhotoImage(file=os.path.join(base, "assets", "icon.png"))
+        root.iconphoto(True, root._icon)
+    except Exception:
+        pass
     app = App(root)
     root.protocol("WM_DELETE_WINDOW", app.on_close)
     root.mainloop()

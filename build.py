@@ -34,9 +34,11 @@ def main():
     mods = plugin_modules()
     print(f"タブモジュール {len(mods)} 件: {', '.join(mods)}")
 
-    build("network_diag.py", ["--console", "--hidden-import", "settings_store"])
+    icon = ["--icon", str(HERE / "assets" / "icon.ico")]  # --specpath build なので絶対パスで渡す
+    build("network_diag.py", ["--console", "--hidden-import", "settings_store"] + icon)
 
-    gui_extra = ["--noconsole", "--collect-data", "sv_ttk",
+    gui_extra = icon + ["--noconsole", "--collect-data", "sv_ttk",
+                        "--add-data", f"{HERE / 'assets' / 'icon.png'};assets",
                  "--hidden-import", "settings_store",
                  "--hidden-import", "settings_window",
                  "--hidden-import", "traffic_monitor"]
